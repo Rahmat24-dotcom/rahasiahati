@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pesan Spesial ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #f9d5ec, #fbc2eb);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      display: none;
+    }
+    .container.active {
+      display: block;
+    }
+    h1 {
+      color: #e91e63;
+    }
+    input {
+      padding: 10px;
+      width: 90%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #c2185b;
+    }
+    .emoji {
+      font-size: 2rem;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Halaman 1: Input nama dan WA -->
+  <div class="container active" id="page1">
+    <h1>Hai kamu! 🌹</h1>
+    <p>Masukin nama kamu dan nomor WhatsApp ya~ 😳</p>
+    <input type="text" id="nama" placeholder="Nama kamu... 💕" required>
+    <input type="tel" id="wa" placeholder="08xxxxxxxxxx 📱" required>
+    <button onclick="goToPage2()">Lanjut ➡️</button>
+  </div>
+
+  <!-- Halaman 2: Pesan romantis -->
+  <div class="container" id="page2">
+    <h1>💌 Pesan Rahasia 💌</h1>
+    <p class="emoji">🥺❤️🌈✨🌹</p>
+    <p id="pesan"></p>
+    <p class="emoji">💖😊💬</p>
+    <button onclick="goToPage3()">Buka Hatiku 💓</button>
+  </div>
+
+  <!-- Halaman 3: Pilihan -->
+  <div class="container" id="page3">
+    <h1>Jawabanmu 💭</h1>
+    <p>Apa kamu bersedia membuka lembaran kisah bersama Rahmat Akbar? 💑</p>
+    <button onclick="kirimJawaban(true)">💘 Iya, aku mau!</button><br><br>
+    <button onclick="kirimJawaban(false)">🙈 Maaf, belum bisa...</button>
+  </div>
+
+  <script>
+    let namaPenerima = '';
+    let nomorPenerima = '';
+
+    function goToPage2() {
+      const nama = document.getElementById("nama").value.trim();
+      const wa = document.getElementById("wa").value.trim();
+      if (!nama || !wa) {
+        alert("Isi dulu dong semuanya 😅");
+        return;
+      }
+      namaPenerima = nama;
+      nomorPenerima = wa;
+
+      document.getElementById("pesan").innerHTML = `
+        Hai ${namaPenerima} 🌷<br><br>
+        Aku Rahmat Akbar cuma mau bilang...<br>
+        Dari sekian banyak orang di dunia ini, kenapa ya hati aku malah nyangkutnya ke kamu? 😳<br><br>
+        Kamu itu spesial. Beneran. 💞<br>
+        Aku cuma pengen tahu, boleh nggak aku jadi seseorang yang lebih dari sekadar teman buat kamu? 🙈
+      `;
+
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    }
+
+    function goToPage3() {
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page3").classList.add("active");
+    }
+
+    function kirimJawaban(diterima) {
+      const jawaban = diterima
+        ? `Halo Rahmat, aku ${namaPenerima} mau bilang... iya, aku mau 🥹❤️`
+        : `Halo Rahmat, aku ${namaPenerima} maaf ya... aku belum bisa 😢`;
+
+      const encodedPesan = encodeURIComponent(jawaban);
+      const noRahmat = "6283871042924"; // Pastikan 62 (kode Indonesia) digunakan
+
+      const link = `https://wa.me/${noRahmat}?text=${encodedPesan}`;
+      window.open(link, "_blank");
+    }
+  </script>
+
+</body>
+</html>
